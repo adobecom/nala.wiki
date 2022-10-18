@@ -17,7 +17,7 @@ export IMS_NAME="Penny Sue"
 Once defined, you can use these values in your test:
 
 ```js
-page.locator(selectors['@email']).fill(process.env.IMS_USER);
+page.locator(selectors['@email']).fill(process.env.IMS_EMAIL);
 ```
 
 It is recommended to write your test in a way that can detect the presence of your variables and not run if they are not present.

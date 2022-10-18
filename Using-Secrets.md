@@ -2,6 +2,8 @@ There are times you need to run a test using a secret. Similar to a branch, this
 
 You can set these variables either manually, or in your shell profile: `.zprofile / .profile / etc.`.
 
+They can also be stored easily in your github project's secrets screen.
+
 ## IMS User
 ```bash
 export IMS_EMAIL="penny@adobetest.com"

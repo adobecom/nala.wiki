@@ -1,1 +1,1 @@
-Welcome to the janus wiki!
+Welcome to the Nala wiki!

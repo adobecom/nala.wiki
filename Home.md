@@ -6,9 +6,9 @@ Nala is created around the Test Runner Playwright which is actively developed by
 
 ## Getting started
 
-If you are reading this, you are likely wanting to create tests for a Milo-based project. Depending on how familiar you are with Playwright and Milo/Franklin, you can either start digging in now, or you can start learning about all them.
+If you are reading this, you are likely wanting to create tests for a Milo-based project. Depending on how familiar you are with Playwright and Milo/Franklin, you can either start digging in now, or you can start learning about all of them.
 
-If you want to dig in right away, the best place to start is here: Onboarding. This will teach you how to set up your development environment, what the structure of Nala's test automation is, how to create and run a simple test, and executing tests in a GitHub CI pipeline.
+If you want to dig in right away, the best place to start is here: [Onboarding](https://github.com/adobecom/nala/wiki/Onboarding). This will teach you how to set up your development environment, what the structure of Nala's test automation is, how to create and run a simple test, and executing tests in a GitHub CI pipeline.
 
 ## Absolute beginner context
 

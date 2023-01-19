@@ -4,7 +4,7 @@ In a general sense, the Nala project's goal was to provide a solution that devel
 
 All global configuration is found in the playwright.config.js file.  This is where developers can change how long timeouts are globally for method calls and assertions, default configurations for browsers, platforms, and overall reporting for test results within/without a CI pipeline.
 
-When you first install Playwright and check out Nala out-of-the-box configurations are already set up in order to quickly get going with development.  For further configuration options and definitions, you can see [Playwright's documentation.
+When you first install Playwright and check out Nala out-of-the-box configurations are already set up in order to quickly get going with development.  For further configuration options and definitions, you can see [Playwright's documentation](https://playwright.dev/docs/test-configuration).
 
 ### Environments
 

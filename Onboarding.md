@@ -19,5 +19,3 @@ When you first install Playwright and check out Nala out-of-the-box configuratio
 ## Creating a simple Test
 
 ## Running Tests
-
-## GitHub CI 

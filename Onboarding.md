@@ -75,4 +75,8 @@ Playwright uses various [Locators](https://playwright.dev/docs/locators) to find
 
 ### Tests
 
+Now you are ready to create a test file.
+
+That's it for Nala automation, just remember every block that needs to be tested will always have the three files a feature file spec, a selectors file, and a test file. 
+
 #### Continue to [Setting up your development environment](IDE-Setup)

@@ -54,7 +54,7 @@ Note: You can get the exact file name to be entered here by executing `$ git sta
 
 `$ git push`
 
-4. Now go to your forked repository or your feature branch and click on the "Pull Request" tab and click on the "New Pull Request" button on the right. You will [see](https://business.adobe.com/) the comparison between the files you have changed and if there is any conflict in merging it with the main repository or branch. Please make sure before raising a PR that there are no conflicts. Once you verify this, click on the "Create Pull Request" button.
+4. Now go to your forked repository or your feature branch and click on the "Pull Request" tab and click on the "New Pull Request" button on the right. You will [see](https://github.com/adobecom/nala/compare/) the comparison between the files you have changed and if there is any conflict in merging it with the main repository or branch. Please make sure before raising a PR that there are no conflicts. Once you verify this, click on the "Create Pull Request" button.
 
 Your PR is raised now, and you can add reviewers to it.
 

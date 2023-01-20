@@ -14,6 +14,6 @@ module.exports = {
 
 ### 2nd Step add your Feature that will be tested
 
-Find the /features directory and add your <feature>.spec.js 
+Find the /features directory and add feature.spec.js 
 
 #### Continue to [GitHub CI/CD Setup](GitHub-CI_CD)

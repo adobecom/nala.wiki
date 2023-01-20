@@ -51,7 +51,7 @@ module.exports = {
 };
 ```
 
-The important parts are under the features array, aptly "name, path, envs, and tags". The name will be used as the title of the different test execution(s), but also can be used to filter which test to execute (you can have multiple lists of features that use the same tag see the README for Nala [here](https://github.com/adobecom/nala/blob/main/README.md)). 
+The important parts are under the features array, aptly "name, path, envs, and tags". The name will be used as the title of the different test execution(s), but also can be used to filter which test to execute (you can have multiple lists of features that use the same tag see the README for Nala [here](https://github.com/adobecom/nala/blob/main/README.md#advanced-use)). 
 
 The "path" should be the relative URL of the webpage you plan on testing the said feature on.  Paths can also be an array list of URLs comma-delimited.
 

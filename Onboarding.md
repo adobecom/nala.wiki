@@ -2,13 +2,12 @@
 
 In a general sense, the Nala project's goal was to provide a solution that developers could understand quickly with an as little amount of overhead as possible.  To this end, dependencies for the project are minimal as well as file configuration and test setup.
 
-When you first install Playwright and check out Nala out-of-the-box configurations are already set up in order to quickly get going with development.  For further discussion on configuration options and definitions, you can see [Playwright's documentation](https://playwright.dev/docs/test-configuration).
+When you first install Playwright and check out Nala out-of-the-box configurations are already set up to quickly get going with development.  For further discussion on configuration options and definitions, you can see [Playwright's documentation](https://playwright.dev/docs/test-configuration).
 
 The overall folder structure is as follows with configuration files for Playwright and IDE extensions below:
 
 ```
 \nala
-  ┣━ \.github\workflows
   ┣━ \envs 
   ┣━ \features
   ┣━ \selectors
@@ -61,7 +60,7 @@ Lastly, you have the "tags", these should be a space-delimited list of all the d
 
 ### Selectors
 
-For a specific feature spec file there should be a coinciding selectors.js file.  The selectors file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  
+For a specific feature spec file, there should be a coinciding selectors.js file.  The selectors file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  
 
 ```
 module.exports = {
@@ -75,8 +74,30 @@ Playwright uses various [Locators](https://playwright.dev/docs/locators) to find
 
 ### Tests
 
-Now you are ready to create a test file.
+Now you are ready to create a test file. This is where all the testing logic for the given test case(s) is added. The test file is where you pull in the selectors file(s) and feature spec file. The feature spec file will be parsed to create an array of test names and paths to be iterated over for the different test cases against the block or feature under test. 
 
-That's it for Nala automation, just remember every block that needs to be tested will always have the three files a feature file spec, a selectors file, and a test file. 
+A test file can have a grouping of test cases or be a single test. Locator methods are used to find elements on the page that are needed for the test case by using the selectors from the selector file(s), and assertions/expectations are then made for the different use cases by using the "expect" library.  
+
+You rarely test full pages with Nala like in many other test frameworks that are based on Selenium that require page class files. Instead, tests are made for Milo-based blocks that are used on multiple pages. 
+
+All tests are written in JavaScript, even though Playwright supports different languages for development.
+
+Here is an example test file in Playwright:
+
+```
+import { test, expect } = require('@playwright/test');
+
+test('get started link', async ({ page }) => {
+  await page.goto('https://playwright.dev/');
+
+  // Click the get started link.
+  await page.getByRole('link', { name: 'Get started' }).click();
+
+  // Expects the URL to contain intro.
+  await expect(page).toHaveURL(/.*intro/);
+});
+```
+
+That's it for Nala automation infrastructure, just remember every block or feature that needs to be tested will always have three files a feature file spec, a selectors file, and a test file. In the next sections, we will help you set up your environment for development, and then run through the creation of a simple test.
 
 #### Continue to [Setting up your development environment](IDE-Setup)

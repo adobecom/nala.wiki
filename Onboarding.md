@@ -75,8 +75,4 @@ Playwright uses various [Locators](https://playwright.dev/docs/locators) to find
 
 ### Tests
 
-## Setting up your development environment
-
-## Creating a simple Test
-
-## Running Tests
+#### Continue to [Setting up your development environment](IDE-Setup)

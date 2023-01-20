@@ -61,7 +61,17 @@ Lastly, you have the "tags", these should be a space-delimited list of all the d
 
 ### Selectors
 
+For a specific feature spec file there should be a coinciding selectors.js file.  The selectors file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  
 
+```
+module.exports = {
+  '@dialog': '.dialog-modal',
+  '@close-button': '.dialog-close',
+  '@curtain': '.modal-curtain',
+};
+```
+
+Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page.  The tag/value pairs in your selectors file will be used for these locators.
 
 ### Tests
 

@@ -4,7 +4,7 @@ This project is developed in [Visual Studio Code](https://code.visualstudio.com/
 
 ### Plugins
 
-The following VSCode plugins are recommended:
+The following VSCode plugins are recommended with the Nala Project and by default will ask to install them if needed in VSCode:
 
 * [Stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint)
 * [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
@@ -24,7 +24,7 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 ![GitHub cloning repository](https://milo.adobe.com/wiki/test-automation/media_1a201a3c087ddd28e256221ee7e5151d594885f39.png?width=2000&format=webply&optimize=medium)
 
-3. Go to the terminal and run the following command. Please make sure to use `$ cd command` to go to the folder where you want to clone the repo.
+3. Go to the terminal and run the following command. Please make sure to use the `$ cd command` to go to the folder where you want to clone the repo.
 
 `$ git clone <copied link from above>`
 
@@ -32,15 +32,15 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 ### Raising a PR (pull request):
 
-Whenever you want to merge some code from your feature branch to the main repo, please raise a PR and get it reviewed before merging. Here are the steps to raise a PR:
+Whenever you want to merge some code from your feature branch to the main repo, please raise a PR and get it reviewed before merging. All PRs require at least two reviews/approvals. Here are the steps to raise a PR:
 
-1. Check-in your code to your feature branch.
+1. Check in your code to your feature branch.
 
 To add/update/delete a file in git, run the following command
 
 `$ git add <your file name>`
 
-Note: You can get the exact file name to be entered here by executing `$ git status` command and it will give you the names of all the files changed.
+Note: You can get the exact file name to be entered here by executing the `$ git status` command and it will give you the names of all the files changed.
 
 2. After this, commit your code with a comment
 
@@ -59,6 +59,6 @@ Your PR is raised now, and you can add reviewers to it.
 
 2. Make different branches from the “main” branch for separate Jira tickets. Each PR should be associated with a Jira ticket, and the ticket link should be added to the PR summary or description.
 
-3. Add the "@run-nala" label to the PR and add a new label that is associated too the feature spec file name tag for your test, i.e., "@marquee". 
+3. Add the "@run-nala" label to the PR and add a new label that is associated with the feature spec file name tag for your test, i.e., "@marquee". This will allow the Nala automation to run against your PR for reviewers to see your test pass/fail within the CI workflow. Adding just the "@run-nala" label will run all test suites within the Nala repository against your PR, if you want to just run your test against your PR you must add both the "@run-nala" label and your newly added test tag label as described above.
 
 #### Continue to [Create a Simple Test](Simple-Test-Demo)

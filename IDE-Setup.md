@@ -20,7 +20,7 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 1. Create a new feature branch on the nala repository https://github.com/adobecom/nala after cloning the project from the “main” branch.
 
-2. Go to the original “main” branch of the nala repository and copy the highlighted link.
+2. Go to the original “main” branch of the nala repository and copy the link in the screenshot below.
 
 ![GitHub cloning repository](https://milo.adobe.com/wiki/test-automation/media_1a201a3c087ddd28e256221ee7e5151d594885f39.png?width=2000&format=webply&optimize=medium)
 

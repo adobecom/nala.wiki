@@ -18,9 +18,9 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 ### Cloning the git repo to your local:
 
-1. Fork the repo https://github.com/adobecom/nala or create a new feature branch on the nala repository after cloning the project from the “main” branch.
+1. Create a new feature branch on the nala repository https://github.com/adobecom/nala after cloning the project from the “main” branch.
 
-2. Go to your forked repo or the original “main” branch of the nala repository and copy the highlighted link.
+2. Go to the original “main” branch of the nala repository and copy the highlighted link.
 
 ![GitHub cloning repository](https://milo.adobe.com/wiki/test-automation/media_1a201a3c087ddd28e256221ee7e5151d594885f39.png?width=2000&format=webply&optimize=medium)
 
@@ -28,25 +28,21 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 `$ git clone <copied link from above>`
 
-4. If you forked the repository, set the upstream to the main project by running the below command, otherwise skip this step.
-
-`$ git remote add upstream git@github.com:adobecom/nala.git`
-
-5. Follow the README.md instructions provided from the code repository root directory.
+4. Follow the README.md instructions provided from the code repository root directory.
 
 ### Raising a PR (pull request):
 
-Whenever you want to merge some code from your fork to the main repo, please raise a PR and get it reviewed before merging. The same is for feature branches made off the “main” branch of the nala repository. Here are the steps to raise a PR:
+Whenever you want to merge some code from your feature branch to the main repo, please raise a PR and get it reviewed before merging. Here are the steps to raise a PR:
 
-1. Check-in your code to your forked repository or feature branch.
+1. Check-in your code to your feature branch.
 
-To add/update/delete a file in git, run following command
+To add/update/delete a file in git, run the following command
 
 `$ git add <your file name>`
 
 Note: You can get the exact file name to be entered here by executing `$ git status` command and it will give you the names of all the files changed.
 
-2. After this commit your code with a comment
+2. After this, commit your code with a comment
 
 `$ git commit -m "<comment>"`
 
@@ -54,13 +50,15 @@ Note: You can get the exact file name to be entered here by executing `$ git sta
 
 `$ git push`
 
-4. Now go to your forked repository or your feature branch and click on the "Pull Request" tab and click on the "New Pull Request" button on the right. You will [see](https://github.com/adobecom/nala/compare/) the comparison between the files you have changed and if there is any conflict in merging it with the main repository or branch. Please make sure before raising a PR that there are no conflicts. Once you verify this, click on the "Create Pull Request" button.
+4. Now go to your feature branch and click on the "Pull Request" tab and click on the "New Pull Request" button on the right. You will [see](https://github.com/adobecom/nala/compare/) the comparison between the files you have changed and if there is any conflict in merging it with the main branch. Please make sure before raising a PR that there are no conflicts. Once you verify this, click on the "Create Pull Request" button.
 
 Your PR is raised now, and you can add reviewers to it.
 
 ### Best Practices for raising PR:
-1. Please add a clear description of the PR.
+1. Please add a clear description of the PR, with a brief summary of what the test does, for example, its test cases.
 
-2. Make different branches on your fork or the “main” branch for separate Jira tickets. Each PR should be associated with a Jira ticket, and the ticket link should be added to the PR summary.
+2. Make different branches from the “main” branch for separate Jira tickets. Each PR should be associated with a Jira ticket, and the ticket link should be added to the PR summary or description.
+
+3. Add the "@run-nala" label to the PR and add a new label that is associated too the feature spec file name tag for your test, i.e., "@marquee". 
 
 #### Continue to [Create a Simple Test](Simple-Test-Demo)

@@ -32,7 +32,7 @@ As a word of caution, it is **best practice to NOT** use 'hlx.page' domain URLs 
   
 ### Features/Specs
 
-The features directory contains different spec.js files for each feature or block (blocks are what authoring teams use to create separate pieces of content on a webpage) that may be used across a site.  Feature spec files define the test title (generally the block name), URL paths where the block will be tested, the environment tag(s) that should be used in conjunction with the page paths, and the overall test tags that could be used to filter which tests to run.
+The features directory contains different spec.js files for each feature or block (blocks are what authoring teams use to create separate pieces of content on a webpage) that may be used across a site.  Feature spec files define what you are testing, where you are testing it and how would like your test to be filtered for execution(s). The spec will contain a test title (generally the block name), URL paths where the block will be tested, the environment tag(s) that should be used in conjunction with the page paths, and the overall test tags that could be used to filter which tests to run.
 
 For example, I have a Marquee block that has different features to it that need to be tested.  Maybe the Marquee I'm testing is a large variant of the marquee that has a button on it.  So to set up my feature spec file I would do something like this:
 
@@ -60,7 +60,7 @@ Lastly, you have the "tags", these should be a space-delimited list of all the d
 
 ### Selectors
 
-For a specific feature spec file, there should be a coinciding selectors.js file.  The selectors file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  
+For a specific feature spec file, there should be a coinciding selectors.js file.  The selectors file is a way to tokenize page element selectors. The file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  
 
 ```
 module.exports = {
@@ -97,6 +97,10 @@ test('get started link', async ({ page }) => {
   await expect(page).toHaveURL(/.*intro/);
 });
 ```
+
+### Utils and Parse.js
+
+The Utils directory houses special scripts and methods used for Nala's CI/CD infrastructure needs such as reporting.  The Parse.js script, found under the features directory, is a utility to break specs into different ways that can be run. All of the different ways can then be iterated within your test file.
 
 That's it for Nala automation infrastructure, just remember every block or feature that needs to be tested will always have three files a feature file spec, a selectors file, and a test file. In the next sections, we will help you set up your environment for development, and then run through the creation of a simple test.
 

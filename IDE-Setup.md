@@ -59,6 +59,8 @@ Your PR is raised now, and you can add reviewers to it.
 
 2. Make different branches from the “main” branch for separate Jira tickets. Each PR should be associated with a Jira ticket, and the ticket link should be added to the PR summary or description.
 
-3. Add the "@run-nala" label to the PR and add a new label that is associated with the feature spec file name tag for your test, i.e., "@marquee". This will allow the Nala automation to run against your PR for reviewers to see your test pass/fail within the CI workflow. Adding just the "@run-nala" label will run all test suites within the Nala repository against your PR, if you want to just run your test against your PR you must add both the "@run-nala" label and your newly added test tag label as described above.
+3. Add the "@run-nala" label to the PR and add a new label that is associated with the feature spec file name tag for your test, i.e., "@marquee". This will allow the Nala automation to run against your PR for reviewers to see your test pass/fail within the CI workflow. Adding just the "@run-nala" label will run all test suites within the Nala repository against your PR, if you want to just run your test against your PR you must add both the "@run-nala" label and your newly added test tag label as described above.  See the below screenshot for reference:
+
+![Screenshot 2023-01-25 at 4 06 35 PM](https://user-images.githubusercontent.com/56042473/214712425-b62d5abb-5c87-4903-b008-83a513d5e268.png)
 
 #### Continue to [Create a Simple Test](Simple-Test-Demo)

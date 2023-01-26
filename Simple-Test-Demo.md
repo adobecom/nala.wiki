@@ -18,7 +18,7 @@ Find the /features directory and add your (featureName).spec.js file.  Create a 
 
 ```
 module.exports = {
-  name: 'Demo Block',
+  name: 'Demo Marquee Block',
   features: [
     {
       name: '@demo',

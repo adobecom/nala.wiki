@@ -81,7 +81,6 @@ To run the Nala debugger workflow, select the "Actions" navigation tab from the 
 ![Screenshot 2023-01-25 at 7 14 06 PM](https://user-images.githubusercontent.com/56042473/214742979-3990372f-b273-4609-b9f5-89574e33d234.png)
 
 
-
 ## Retrieving Test Results
 
 To see the results of a workflow, you will select the workflow execution from the list and then look at the Playwright Run Summary to see how many tests failed or were flaky (which means a test failed at least once and then passed on a subsequent retry) during that test run. You can drill down to see the terminal output that will show how many tests passed, failed, were flaky and where each specific test failed by clicking the workflow job name on the left side menu.  Then you will click the "Run Nala" execution to expand it out, and scroll all the way to the bottom to see the terminal output.

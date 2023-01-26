@@ -1,6 +1,6 @@
 ## Create a simple test
 
-These instructions assume you have already checked out the Nala repository and have created a branch off of "main".  You may feel free to create your own Milo-based test page within your site's own Sharepoint with a Milo block added to the page and then follow along with creating your own test.  If you are just wanting to get the knack for Nala test writing, feel free to copy the examples below into the three needed test files. Or if you would like to follow along with a demo video for creating a test check it out [here](https://milo.adobe.com).
+These instructions assume you have already checked out the Nala repository and have created a branch off of "main".  You may feel free to create your own Milo-based test page within your site's own Sharepoint with a Milo block added to the page and then follow along with creating your own test.  If you are just wanting to get the knack for Nala test writing, feel free to copy the examples below into the three needed test files. Or if you would like to follow along with a demo video for creating a test check it out [here](TODO).
 
 ### 1st step add your environment
 
@@ -74,8 +74,18 @@ test.describe(name, () => {
 
 ## Run your test
 
+You have just created your first test, now let's run it.  You first need to install Nala by opening up a command prompt/terminal and executing the command `npm install` from the root directory of the cloned Nala repository on your file system.
+
+Playwright by default will run against all available browsers Chromium, Firefox, and WebKit.
+ 
 ### From VSCode
 
+Navigate and click on the test beaker icon from the left verticle menu, find your test or demo.test.js if you used the examples, and then select the play button to run the test.  It may request you to install Playwright's browsers for Chromium, Firefox, and WebKit that come packaged with Playwright.  VSCode will provide you with the command to add to the upper search/command field in the applications top menu, follow the instructions to do so.  You can also reference [here](https://playwright.dev/docs/getting-started-vscode) if you have any questions.
+
+Click the close all browsers button at the bottom of the menus to the right, or close the browser windows as you would any normal browser window.
+
 ### From Command-line
+
+Follow the instructions provided by the [README.MD](https://github.com/adobecom/nala/blob/main/README.md) file if you created your own test, for the demo example execute `npm test -- -g @demo`.  Test results will be printed to the terminal prompt at the end.
 
 #### Continue to [GitHub CI/CD Setup](GitHub-CI_CD)

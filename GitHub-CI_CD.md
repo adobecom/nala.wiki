@@ -82,6 +82,26 @@ To run the Nala debugger workflow, select the "Actions" navigation tab from the 
 
 To see the results of a workflow, you will select the workflow execution from the list and then look at the Playwright Run Summary to see how many tests failed or were flaky (which means a test failed at least once and then passed on a subsequent retry) during that test run. You can drill down to see the terminal output that will show how many tests passed, failed, were flaky and where each specific test failed by clicking the workflow job name on the left side menu.  Then you will click the "Run Nala" execution to expand it out, and scroll all the way to the bottom to see the terminal output.
 
+1. Select Workflow execution from the list
 
+<img width="1064" alt="Screenshot 2023-01-25 at 7 28 36 PM" src="https://user-images.githubusercontent.com/56042473/214745628-a615c6a8-b87e-4a33-b1d6-09eb603d0ac2.png">
 
-Many times a test may fail with a timeout error, this is why it is imperative to add a specific message to your expect() methods to clearly state the failure from the expected behavior. As usual, a user should validate the failure and then log an issue to be fixed if necessary.
+2. Look at Playwright Run Summary
+
+<img width="1387" alt="Screenshot 2023-01-25 at 7 29 02 PM" src="https://user-images.githubusercontent.com/56042473/214745697-0c2e28d4-c3c0-4c27-9fdf-961ae02dbf2b.png">
+
+3. Select the workflow job name on the left side menu
+
+<img width="335" alt="Screenshot 2023-01-25 at 7 28 51 PM" src="https://user-images.githubusercontent.com/56042473/214745670-7c75dee5-8772-47f3-88bd-f6861c8480c3.png">
+
+4. Drilling down
+
+<img width="1078" alt="Screenshot 2023-01-25 at 7 29 15 PM" src="https://user-images.githubusercontent.com/56042473/214745750-bfceaffa-7d84-49a3-8671-e7a164a652f5.png">
+
+5. Scroll to the bottom
+
+<img width="1085" alt="Screenshot 2023-01-25 at 7 30 25 PM" src="https://user-images.githubusercontent.com/56042473/214745910-06fc6902-7abb-403f-bf8e-f55ce4516bdd.png">
+
+**Note:** Many times a test may fail with a timeout error, this is why it is imperative to add a specific message to your expect() methods to clearly state the failure from the expected behavior. As usual, a user should validate the failure and then log an issue to be fixed if necessary.
+
+<img width="1056" alt="Screenshot 2023-01-25 at 7 34 30 PM" src="https://user-images.githubusercontent.com/56042473/214745994-50d34e6e-4326-431e-af6f-ab864567ad1d.png">

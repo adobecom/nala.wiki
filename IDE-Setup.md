@@ -20,15 +20,19 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 1. Create a new feature branch on the nala repository https://github.com/adobecom/nala after cloning the project from the “main” branch.
 
-2. Go to the original “main” branch of the nala repository and copy the link as shown in the screenshot below.
+   a. Go to the original “main” branch of the nala repository and copy the link as shown in the screenshot below.
 
-<img width="1012" alt="Screenshot 2023-01-25 at 7 49 24 PM" src="https://user-images.githubusercontent.com/56042473/214747601-c5390a3b-6f16-4b50-afd3-17fa4ee336f0.png">
+   <img width="1012" alt="Screenshot 2023-01-25 at 7 49 24 PM" src="https://user-images.githubusercontent.com/56042473/214747601-c5390a3b-6f16-4b50-afd3-17fa4ee336f0.png">
 
-3. Go to the terminal and run the following command. Please make sure to use the `$ cd command` to go to the folder where you want to clone the repo.
+   b. Go to the terminal and run the following command. Please make sure to use the `$ cd command` to go to the folder where you want to clone the repo.
 
-`$ git clone <copied link from above>`
+   `$ git clone <copied link from above>`
 
-4. Follow the README.md instructions provided from the code repository root directory.
+   c. From the same terminal window run the following command to create a new feature branch.
+
+   `$ git branch <branch name>`
+
+2. Follow the README.md instructions provided from the code repository root directory.
 
 ### Raising a PR (pull request):
 

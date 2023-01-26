@@ -63,7 +63,7 @@ To run the Nala debugger workflow, select the "Actions" navigation tab from the 
 
 1. Select the Actions Navigation Tab
 
-![Screenshot 2023-01-25 at 7 13 17 PM](https://user-images.githubusercontent.com/56042473/214742898-324ac52f-4562-4248-9863-674aa623e751.png)
+<img width="1412" alt="Screenshot 2023-01-25 at 7 46 22 PM" src="https://user-images.githubusercontent.com/56042473/214747230-ae577db2-cef6-4635-9a54-3d8fa219864a.png">
 
 
 2. Select the "Run Nala Debugging" workflow

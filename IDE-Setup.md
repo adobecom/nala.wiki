@@ -36,7 +36,7 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
    `$ git checkout <branch name>`
 
-2. Follow the README.md instructions provided from the code repository root directory.
+2. Follow the README.md instructions provided from the code repository root directory and install Nala.
 
 ### Raising a PR (pull request):
 

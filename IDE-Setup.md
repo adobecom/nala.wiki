@@ -28,9 +28,13 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
    `$ git clone <copied link from above>`
 
-   c. From the same terminal window run the following command to create a new feature branch.
+   c. From the same terminal window, navigate to the /nala directory and run the following command to create a new feature branch. 
 
    `$ git branch <branch name>`
+
+   d. Switch to the newly created branch off of "main" by running the following command.
+
+   `$ git checkout <branch name>`
 
 2. Follow the README.md instructions provided from the code repository root directory.
 

@@ -22,7 +22,7 @@ module.exports = {
   features: [
     {
       name: '@demo',
-      path: '/test/features/block/demo',
+      path: '/test/features/blocks/nala_demo/demo',
       envs: '@milo',
       tags: '@demo-button',
     },

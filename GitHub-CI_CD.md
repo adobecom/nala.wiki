@@ -59,23 +59,27 @@ jobs:
 
 To have PRs for new Nala tests executed for a code review/approval before being merged into Nala, you will need to add your test filter tag label first to the Nala repository. Then you can raise your PR and add the '@run-nala' label and your newly added test filter tag label to it. This will then execute the new test(s) that you are requesting to add to Nala.
 
-To run the Nala debugger workflow, select the "Actions" navigation tab from the Nala Repository homepage. Then select the "Run Nala Debugging" workflow on the left side navigation menu. A list of all the executions of the workflow will show up, from there select the Run Workflow button, select the branch you want the test(s) to run against, then add the test filter tags you want to run in a space-separated list, i.e., `@marquee @columns`
+To run the Nala debugger workflow, select the "Actions" navigation tab from the Nala Repository homepage. Then select the "Run Nala Debugging" workflow on the left side navigation menu. A list of all the executions of the workflow will show up, from there select the Run Workflow button, select the branch you want the test(s) to run against, then add the test filter tags you want to run in a space-separated list, i.e., `@marquee @columns`. Lastly, click the "Run workflow" button.
 
-1. 
+1. Select the Actions Navigation Tab
 
 ![Screenshot 2023-01-25 at 7 13 17 PM](https://user-images.githubusercontent.com/56042473/214742898-324ac52f-4562-4248-9863-674aa623e751.png)
 
-2.
+
+2. Select the "Run Nala Debugging" workflow
 
 ![Screenshot 2023-01-25 at 7 13 32 PM](https://user-images.githubusercontent.com/56042473/214742916-568e1bfb-2984-4b80-843a-58937a853e0b.png) 
 
-3.
+
+3. Select the "Run Workflow" button
 
 ![Screenshot 2023-01-25 at 7 13 47 PM](https://user-images.githubusercontent.com/56042473/214742950-b41929be-043a-436c-9624-3892b4abbe83.png)
 
-4.
+
+4. Select the branch, add test tag filters, and click "Run workflow"
 
 ![Screenshot 2023-01-25 at 7 14 06 PM](https://user-images.githubusercontent.com/56042473/214742979-3990372f-b273-4609-b9f5-89574e33d234.png)
+
 
 
 ## Retrieving Test Results
@@ -86,21 +90,26 @@ To see the results of a workflow, you will select the workflow execution from th
 
 <img width="1064" alt="Screenshot 2023-01-25 at 7 28 36 PM" src="https://user-images.githubusercontent.com/56042473/214745628-a615c6a8-b87e-4a33-b1d6-09eb603d0ac2.png">
 
+
 2. Look at Playwright Run Summary
 
 <img width="1387" alt="Screenshot 2023-01-25 at 7 29 02 PM" src="https://user-images.githubusercontent.com/56042473/214745697-0c2e28d4-c3c0-4c27-9fdf-961ae02dbf2b.png">
+
 
 3. Select the workflow job name on the left side menu
 
 <img width="335" alt="Screenshot 2023-01-25 at 7 28 51 PM" src="https://user-images.githubusercontent.com/56042473/214745670-7c75dee5-8772-47f3-88bd-f6861c8480c3.png">
 
+
 4. Drilling down
 
 <img width="1078" alt="Screenshot 2023-01-25 at 7 29 15 PM" src="https://user-images.githubusercontent.com/56042473/214745750-bfceaffa-7d84-49a3-8671-e7a164a652f5.png">
 
+
 5. Scroll to the bottom
 
 <img width="1085" alt="Screenshot 2023-01-25 at 7 30 25 PM" src="https://user-images.githubusercontent.com/56042473/214745910-06fc6902-7abb-403f-bf8e-f55ce4516bdd.png">
+
 
 **Note:** Many times a test may fail with a timeout error, this is why it is imperative to add a specific message to your expect() methods to clearly state the failure from the expected behavior. As usual, a user should validate the failure and then log an issue to be fixed if necessary.
 

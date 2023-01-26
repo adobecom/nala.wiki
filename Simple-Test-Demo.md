@@ -67,8 +67,7 @@ test.describe(name, () => {
       const el = page.locator(selectors['@demo-button']).first();
       await expect(el).toBeVisible();
       await el.click();
-      await page.waitForURL(/github.com/);
-      expect(page.url).toBe('https://github.com/adobecom/nala');
+      await expect(page).toHaveURL(/.*adobecom\/nala/);
     });
   });
 });

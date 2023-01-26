@@ -50,7 +50,7 @@ All tests will need to bring in the 'expect' and 'test' classes from Playwright,
 
 The test.describe() takes a name for a parameter, which you can use the "name" variable returned from parse.js.  Then you iterate against all of the environment, paths, and test tags parsed within the features object returned from parse.js.  Each test() method takes a test title and an asynchronous method as parameters.  Playwright is unique in that all test methods and calls are executed asynchronously. This is why various calls require the keyword "await" to be added before the call to wait for the call's execution to return before another surrounding code is executed.  
 
-In my example below, we will pull in our created demo.spec.js, demo.selectors.js files created before. The test will iterate over our milo domain and page path(s), in this case, there is only one, and test the demo block button.  The test will first go to the page using the URL that was created from the parser, search for the "first" demo button using the selector for @demo-button and then validate it should be there. 
+In my example below, we will pull in our created demo.spec.js, demo.selectors.js files created before. The test will iterate over our milo domain and page path(s), in this case, there is only one, and test the demo button on a marquee block.  The test will first go to the page using the URL that was created from the parser, search for the "first" demo button using the selector for @demo-button and then validate it should be there before clicking it and checking the destination is correct. 
 
 ```
 import { expect, test } from '@playwright/test';
@@ -66,6 +66,9 @@ test.describe(name, () => {
       await page.goto(props.url);
       const el = page.locator(selectors['@demo-button']).first();
       await expect(el).toBeVisible();
+      await el.click();
+      await page.waitForURL(/github.com/);
+      expect(page.url).toBe('https://github.com/adobecom/nala');
     });
   });
 });

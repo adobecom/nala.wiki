@@ -2,7 +2,7 @@
 
 These instructions assume you have already checked out the Nala repository and have created a branch off of "main".  You may feel free to create your own Milo-based test page within your site's own Sharepoint with a Milo block added to the page and then follow along with creating your own test.  If you are just wanting to get the knack for Nala test writing, feel free to copy the examples below into the three needed test files. Or if you would like to follow along with a demo video for creating a test check it out [here](#).
 
-### 1st step add your environment
+### 1st Step: add your environment
 
 Open up your IDE of choice, though Playwright and Nala are best implemented with VSCode. Then open the /envs/envs.js file and add your site's environment to the module exports if it hasn't already been added.  Make sure you label the environment with a unique name.  I've added my example of milo's hlx.live URL below as an example, which is already included in the envs.js file.  
 
@@ -12,7 +12,7 @@ module.exports = {
 };
 ```
 
-### 2nd step add your feature spec
+### 2nd Step: add your feature spec
 
 Find the /features directory and add your (featureName).spec.js file.  Create a module.exports object that includes an overall name for the module with a features object that includes the name of the feature, the URL path(s) that you will test the feature on, the environment domain(s) you will test the URL paths from (remember these come from the environment you just added to the envs/envs.js file), and the test filters/tags you would like to use to denote what portion of the feature you are testing.  I've added an example feature spec, which you can use for a demo block test.  Name the file demo.spec.js in the features directory.
 
@@ -30,7 +30,7 @@ module.exports = {
 };
 ```
 
-### 3rd step add your selectors
+### 3rd Step: add your selectors
 
 Find the /selectors directory and add your (featureName).selectors.js file.  It's best practice to name the selectors.js file using the same name you used for the spec.js file above to maintain the association of the two files.  Within your selectors file create a module.exports object that contains a comma-delimited list of element selectors used to locate and test your feature on the webpage.  The list will be a key/value pair of the elements using tag names for the keys and then the type of locator string/text used for finding the element.  The available values for locators can be CSS Selector strings, class names, ids, text, HTML tags, XPaths, element attributes, etc.  See here for [reference](https://playwright.dev/docs/locators).  **Please note, using XPaths take more time for the Playwright Test Runner to locate elements, if there are other options for finding an element it is best practice to do so.** I've included an example demo.selectors.js file module.exports object below that you can use.
 
@@ -42,7 +42,7 @@ module.exports = {
 };
 ```
 
-### 4th step add your test 
+### 4th Step: add your test 
 
 Find the /tests directory and add your (featureName).test.js file.  As before, it is best practice to name the test.js file using the same name used for the spec.js file above to maintain the association of the spec, selector files with its test.  The demo test will check that a button is present on the marquee block.  It is a very simple assertion check but it shows the usage of finding an element using the selectors file tags, navigating to a page using Playwright's page class, and then validation for test pass/fail status.  
 

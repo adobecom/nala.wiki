@@ -1,6 +1,6 @@
 ## Create a simple test
 
-These instructions assume you have already checked out the Nala repository and have created a branch off of "main".  You may feel free to create your own Milo-based test page within your site's own Sharepoint with a Milo block added to the page and then follow along with creating your own test.  If you are just wanting to get the knack for Nala test writing, feel free to copy the examples below into the three needed test files. Or if you would like to follow along with a demo video for creating a test check it out [here](TODO).
+These instructions assume you have already checked out the Nala repository and have created a branch off of "main".  You may feel free to create your own Milo-based test page within your site's own Sharepoint with a Milo block added to the page and then follow along with creating your own test.  If you are just wanting to get the knack for Nala test writing, feel free to copy the examples below into the three needed test files. Or if you would like to follow along with a demo video for creating a test check it out [here](#).
 
 ### 1st step add your environment
 

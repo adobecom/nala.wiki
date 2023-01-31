@@ -18,7 +18,7 @@ Playwright integrates easily with Visual Studio via the extension. Follow the in
 
 ### Cloning the git repo to your local:
 
-1. Create a new feature branch on the nala repository https://github.com/adobecom/nala after cloning the project from the “main” branch.  Feature branch naming should start with your first initial and last name and then the branch name under that directory.  If your name's initial and last name has already been taken, use your GitHub username instead.  For example, "lsmith/featureBranchName".
+1. Create a new feature branch on the nala repository https://github.com/adobecom/nala after cloning the project from the “main” branch.  Feature branch naming should start with your first initial and last name and then the branch name under that directory.  If your name's initial and last name has already been taken, use your GitHub username instead.  For example, "lsmith/featureBranchName".  This will allow for many contributors that may have a similar branch name for a test on their consuming application.
 
    a. Go to the original “main” branch of the nala repository and copy the HTTPS or SSH link as shown in the screenshot below.
    

@@ -58,6 +58,25 @@ The "envs" should be a space-delimited list of all the environment domains you w
 
 Lastly, you have the "tags", these should be a space-delimited list of all the different test filters (see here for [Playwright test tagging documentation](https://playwright.dev/docs/test-annotations#tag-tests)) you would like to provide for test runner execution.  For example, maybe I want to test all buttons across my site and not just the ones in a marquee, I could have multiple tests that use the tag '@button'.
 
+Tags definitions:
+   
+*    Test Types      : @smoke, @regression etc.
+*    Features        : @georouting, @ims-login, @analytics etc.
+*    Sections/Module : @column, @carousel 
+*    Test or Spec ID : @Jira_Id or @TestRail_Id
+*    Environment     : @stage, @prod etc.
+
+Tag Format & Examples :
+```
+Format: [<@test_type(s)> <@feature(s)> <@section/module> <@JIRA_ID / TestRail_ID> ]
+
+Examples:
+* @smoke @column @stage @MWPW-126763
+* @smoke @georouting @stage @MWPW-126763
+
+```
+
+
 ### Selectors
 
 For a specific feature spec file, there should be a coinciding selectors.js file.  The selectors file is a way to tokenize page element selectors. The file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  

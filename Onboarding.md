@@ -64,15 +64,15 @@ Tags definitions:
 *    Features        : @georouting, @ims-login, @analytics etc.
 *    Sections/Module : @column, @carousel 
 *    Test or Spec ID : @Jira_Id or @TestRail_Id
-*    Environment     : @stage, @prod etc.
+*    Environment     : @milo_live, @blog_live etc.
 
 Tag Format & Examples :
 ```
 Format: [<@test_type(s)> <@feature(s)> <@section/module> <@JIRA_ID / TestRail_ID> ]
 
 Examples:
-* @smoke @column @stage @MWPW-126763
-* @smoke @georouting @stage @MWPW-126763
+* @smoke @regression @modal @bacom_live @MWPW-126763
+* @smoke @georouting @milo_live blog_live @bacom_live @MWPW-126763
 
 ```
 

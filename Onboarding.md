@@ -77,22 +77,7 @@ Examples:
 
 ```
 
-
-### Selectors
-
-For a specific feature spec file, there should be a coinciding selectors.js file.  The selectors file is a way to tokenize page element selectors. The file includes a tag label and its string value for the CSS selector, XPath, text, etc desired to find specific elements on the page for the test. Below is an example of a selector file that uses class names to find different elements on a webpage that has a modal.  
-
-```
-module.exports = {
-  '@dialog': '.dialog-modal',
-  '@close-button': '.dialog-close',
-  '@curtain': '.modal-curtain',
-};
-```
-
-Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page.  The tag/value pairs in your selectors file will be used for these locators.
-
-### POM and Locators
+### POM, Locators
 Recently Nala framework is updated to **Page Object Model (POM)** and **Locators-based** framework.
 Locators are the central piece of the Playwright's auto-waiting and retry-ability. In a nutshell, locators represent a way to find element(s) on the page at any moment. 
 Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page. 
@@ -136,11 +121,18 @@ test.describe('Milo Marquee block test suite', () => {
     });
   });
 ```
-![image](https://user-images.githubusercontent.com/22153717/234191162-713466c3-3f67-418f-9332-1c11d53511d0.png)
 
-![image](https://user-images.githubusercontent.com/22153717/234192398-1b5b333f-54f8-4112-ad94-9d27201610b6.png)
+* Tests
 
-![image](https://user-images.githubusercontent.com/22153717/234192805-156b5c17-091a-4153-9135-facf7c6853fc.png)
+  ![image](https://user-images.githubusercontent.com/22153717/234191162-713466c3-3f67-418f-9332-1c11d53511d0.png)
+
+* POM and Locators
+
+  ![image](https://user-images.githubusercontent.com/22153717/234192398-1b5b333f-54f8-4112-ad94-9d27201610b6.png)
+
+* Features/Specs
+
+  ![image](https://user-images.githubusercontent.com/22153717/234192805-156b5c17-091a-4153-9135-facf7c6853fc.png)
 
 
 

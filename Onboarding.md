@@ -8,6 +8,9 @@ The overall folder structure is as follows with configuration files for Playwrig
 
 ```
 \nala
+  ┣━ \github/workflows
+  ┣━ \configs
+  ┣━ \docs
   ┣━ \envs 
   ┣━ \features
   ┣━ \selectors
@@ -41,29 +44,27 @@ module.exports = {
   name: 'Marquee',
   features: [
     {
+      tcid: 'testcaseid'
       name: '@marquee',
       path: '/test/features/blocks/marquee',
-      envs: '@milo @milo_prod',
-      tags: '@marquee-large @large-button',
+      tags: '@marquee-large @large-button @smoke @regression',
     },
   ],
 };
 ```
 
-The important parts are under the features array, aptly "name, path, envs, and tags". The name will be used as the title of the different test execution(s), but also can be used to filter which test to execute (you can have multiple lists of features that use the same tag see the README for Nala [here](https://github.com/adobecom/nala/blob/main/README.md#advanced-use)). 
+The important parts are under the features array, aptly "name, path, and tags". The name will be used as the title of the different test execution(s), but also can be used to filter which test to execute (you can have multiple lists of features that use the same tag see the README for Nala [here](https://github.com/adobecom/nala/blob/main/README.md#advanced-use)). 
 
 The "path" should be the relative URL of the webpage you plan on testing the said feature on.  Paths can also be an array list of URLs comma-delimited.
 
-The "envs" should be a space-delimited list of all the environment domains you would like the said path(s) to be tested on. This is where the envs/envs.js file label tags for your environments get used to create the full path URLs for your test(s).  Make sure your environment label tags are defined and listed in the envs.js file as shown in the previous section.
-
-Lastly, you have the "tags", these should be a space-delimited list of all the different test filters (see here for [Playwright test tagging documentation](https://playwright.dev/docs/test-annotations#tag-tests)) you would like to provide for test runner execution.  For example, maybe I want to test all buttons across my site and not just the ones in a marquee, I could have multiple tests that use the tag '@button'.
+The "tags", should be a space-delimited list of all the different test filters (see here for [Playwright test tagging documentation](https://playwright.dev/docs/test-annotations#tag-tests)) you would like to provide for test runner execution.  For example, maybe I want to test all buttons across my site and not just the ones in a marquee, I could have multiple tests that use the tag '@button'.
 
 Tags definitions:
    
 *    Test Types      : @smoke, @regression etc.
 *    Features        : @georouting, @ims-login, @analytics etc.
 *    Sections/Module : @column, @carousel 
-*    Test or Spec ID : @Jira_Id or @TestRail_Id
+*    Test or Spec ID : @Jira_Id or @TestRail_Id 
 *    Environment     : @milo_live, @blog_live etc.
 
 Tag Format & Examples :
@@ -91,9 +92,15 @@ module.exports = {
 
 Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page.  The tag/value pairs in your selectors file will be used for these locators.
 
+### POM and Locators
+Recently Nala framework is updated to **Page Object Model (POM)** and **Locators-based** framework.
+Locators are the central piece of the Playwright's auto-waiting and retry-ability. In a nutshell, locators represent a way to find element(s) on the page at any moment. 
+Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page. 
+
 ### Tests
 
-Now you are ready to create a test file. This is where all the testing logic for the given test case(s) is added. The test file is where you pull in the selectors file(s) and feature spec file. The feature spec file will be parsed to create an array of test names and paths to be iterated over for the different test cases against the block or feature under test. 
+Now you are ready to create a test file. This is where all the testing logic for the given test case(s) is added. The test file is where you pull in the selector file(s), POM, and feature spec file. 
+From feature spec file, test details like name, id, tags, test page(s) path and test data are read
 
 A test file can have a grouping of test cases or be a single test. Locator methods are used to find elements on the page that are needed for the test case by using the selectors from the selector file(s), and assertions/expectations are then made for the different use cases by using the "expect" library.  
 
@@ -101,21 +108,41 @@ You rarely test full pages with Nala like in many other test frameworks that are
 
 All tests are written in JavaScript, even though Playwright supports different languages for development.
 
-Here is an example test file in Playwright:
+Here is an example Nala test file in Playwright:
 
 ```
-import { test, expect } = require('@playwright/test');
+// Marquee blocks tests
+test.describe('Milo Marquee block test suite', () => {
+  // before each test block
+  test.beforeEach(async ({ page }) => {
+    webUtil = new WebUtil(page);
+    marquee = new Marquee(page);
+  });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  // Test - 0
+  test(`${features[0].name},${features[0].tags}`, async ({ page, baseURL }) => {
+    console.info(`${baseURL}${features[0].path}`);
+    // test step-1
+    await test.step('Go to Marquee (light) block test page', async () => {
+      await page.goto(`${baseURL}${features[0].path}`);
+      await page.waitForLoadState('domcontentloaded');
+      await expect(page).toHaveURL(`${baseURL}${features[0].path}`);
+    });
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
-
-  // Expects the URL to contain intro.
-  await expect(page).toHaveURL(/.*intro/);
-});
+    // test step-2
+    await test.step('Verify Marquee (light) specs ', async () => {
+      // verify marquee(light) and its content are visibility
+      expect(await marquee.verifyMarquee('marquee (light)')).toBeTruthy();
+    });
+  });
 ```
+![image](https://user-images.githubusercontent.com/22153717/234191162-713466c3-3f67-418f-9332-1c11d53511d0.png)
+
+![image](https://user-images.githubusercontent.com/22153717/234192398-1b5b333f-54f8-4112-ad94-9d27201610b6.png)
+
+![image](https://user-images.githubusercontent.com/22153717/234192805-156b5c17-091a-4153-9135-facf7c6853fc.png)
+
+
 
 ### Utils and Parse.js
 

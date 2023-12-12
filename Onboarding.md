@@ -1,10 +1,6 @@
-## Nala Automation Structure
+The primary objective of the Nala project is to offer a user-friendly solution that developers can easily comprehend with minimal complexity. Accordingly, the project is designed with a limited number of dependencies, streamlined file configuration, and straightforward test setup
 
-In a general sense, the Nala project's goal was to provide a solution that developers could understand quickly with an as little amount of overhead as possible.  To this end, dependencies for the project are minimal as well as file configuration and test setup.
-
-When you first install Playwright and check out Nala out-of-the-box configurations are already set up to quickly get going with development.  For further discussion on configuration options and definitions, you can see [Playwright's documentation](https://playwright.dev/docs/test-configuration).
-
-The overall folder structure is as follows with configuration files for Playwright and IDE extensions below:
+## Nala Folder Structure
 
 ```
 \nala
@@ -15,30 +11,60 @@ The overall folder structure is as follows with configuration files for Playwrig
   ┣━ \features
   ┣━ \selectors
   ┣━ \tests
-  ┗━ \utils
+  ┣━ \utils
+  ┣━ global.setup.js
+  ┣━ playwright.config.js
+  ┣━ run.sh
+  ┣━ dailyrun.sh
 ``` 
 
-The following sections will explain each.
+## Onboarding a project on Nala is very simple and straightforward
 
-### Environments
+### 1. Nala repository
+* step-1: Fork the [Nala](https://github.com/adobecom/nala) repository
+* step-2: After forking, clone the repository to your local machine and configure the remote URLs for both Upstream and Origin
+### 2. Perform a Dry Run Test
+* Open the Nala codebase in Visual Studio Code (VSCode).
+* Execute the following sample command in the terminal to run the 'Quote' block tests
+```bash
+npx playwright test -g@quote
+```
+- If you encounter any errors, install the necessary dependencies as defined in the [`package.json`](https://github.com/adobecom/nala/blob/main/package.json), use the following commands:
+```bash
+ - npm install
+ - npm fund 
+```
+- After installing the dependencies, re-run the above command to execute the Quote block test scripts. The tests should now run successfully.
 
-Nala handles environments for different domain path testing by the use of the envs.js file.  All site environment domains that need to be tested across different test files should be housed under the /envs/envs.js file.  Each environment should have a 'tag' label and then the environment to be tested listed, for example:
+### 3. Create your project folders
+```
+\nala_root
+┣━ \features
+│   ┗━ \your_project_name
+┣━ \selectors
+│   ┗━ \your_project_name
+┗━ \tests
+    ┗━ \your_project_name
+```
+### 4. Create Config.js
+* Copy [playwright.config.js](https://github.com/adobecom/nala/blob/main/playwright.config.js) to `<your-project-name>.config.js` in the configs folder.
+* Update project URLs in the [env.js](https://github.com/adobecom/nala/blob/main/envs/envs.js) file.
+* Define project objects in your config.js file:
 
 ```
-'@milo': 'https://main--milo--adobecom.hlx.live',
-'@milo_prod': 'https://milo.adobe.com/',
+ {
+  name: 'milo-live-chrome',
+    use: {
+          ...devices['Desktop Chrome'],
+          baseURL: envs['@milo-live'],
+    },
+ },
 ```
+![image](https://github.com/adobecom/nala/assets/22153717/32e26615-baa8-4501-8562-cb48ebb759fc)
 
-Additional environment domains should be added as needed to this file.  Full page paths are **NOT** to be housed in the envs.js file but instead will be housed in the features directory for the respective block spec file.
-
-As a word of caution, it is **best practice to NOT** use 'hlx.page' domain URLs for environments running in the production CI since these URLs are not cached and will come with heavy resource usage against the Franklin services. 'hlx.live' URLs are best conceived as staging domains and should be used for all testing outside of production tests.  Test development for blocks currently under development can use the 'hlx.page' domain URL temporarily but must be removed before merging a test into the production CI.
-  
-### Features/Specs
-
-The features directory contains different spec.js files for each feature or block (blocks are what authoring teams use to create separate pieces of content on a webpage) that may be used across a site.  Feature spec files define what you are testing, where you are testing it and how would like your test to be filtered for execution(s). The spec will contain a test title (generally the block name), URL paths where the block will be tested, the environment tag(s) that should be used in conjunction with the page paths, and the overall test tags that could be used to filter which tests to run.
-
-For example, I have a Marquee block that has different features to it that need to be tested.  Maybe the Marquee I'm testing is a large variant of the marquee that has a button on it.  So to set up my feature spec file I would do something like this:
-
+### 5. Start Nala Automation Test Script Creation
+Nala automation script creation involves following three simple steps.
+- #### Step-1: Create <block or feature name>.spec.js under features with test cases and data.
 ```
 module.exports = {
   name: 'Marquee',
@@ -52,48 +78,26 @@ module.exports = {
   ],
 };
 ```
+![image](https://user-images.githubusercontent.com/22153717/234192398-1b5b333f-54f8-4112-ad94-9d27201610b6.png)
 
-The important parts are under the features array, aptly "name, path, and tags". The name will be used as the title of the different test execution(s), but also can be used to filter which test to execute (you can have multiple lists of features that use the same tag see the README for Nala [here](https://github.com/adobecom/nala/blob/main/README.md#advanced-use)). 
+#### Step-2 :  Create <block or feature name>.page.js under selectors for page object classes containing locators.
+* Page Object Model (POM) and Locators are the central pieces of the framework. Locators represent a way to find element(s) on the page at any moment. 
+Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page.
+- Refer to the sample template for guidance.
 
-The "path" should be the relative URL of the webpage you plan on testing the said feature on.  Paths can also be an array list of URLs comma-delimited.
+- ![image](https://github.com/adobecom/nala/assets/22153717/be41893c-4e6e-4984-b53e-f530625df365)
 
-The "tags", should be a space-delimited list of all the different test filters (see here for [Playwright test tagging documentation](https://playwright.dev/docs/test-annotations#tag-tests)) you would like to provide for test runner execution.  For example, maybe I want to test all buttons across my site and not just the ones in a marquee, I could have multiple tests that use the tag '@button'.
+ 
 
-Tags definitions:
-   
-*    Test Types      : @smoke, @regression etc.
-*    Features        : @georouting, @ims-login, @analytics etc.
-*    Sections/Module : @column, @carousel 
-*    Test or Spec ID : @Jira_Id or @TestRail_Id 
-*    Environment     : @milo_live, @blog_live etc.
+#### Step-3 : Create [`<block or feature name>.test.js`](https://github.com/adobecom/nala-template/blob/main/tests/quote.block.test.js) under the `tests` folder, and add tests
+* This is where all the testing logic for the given test case(s) is added. The test file is where you pull in the selector file(s), POM, and feature spec file. From the feature spec file, test details like name, id, tags, test page(s) path, and test data are read.
 
-Tag Format & Examples :
-```
-Format: [<@test_type(s)> <@feature(s)> <@section/module> <@JIRA_ID / TestRail_ID> ]
+* A test file can have a grouping of test cases or be a single test. Locator methods are used to find elements on the page that are needed for the test case by using the selectors from the selector file(s), and assertions/expectations are then made for the different use cases using the "expect" library.  
 
-Examples:
-* @smoke @regression @modal @bacom_live @MWPW-126763
-* @smoke @georouting @milo_live blog_live @bacom_live @MWPW-126763
+* Nala tests focus on Milo-based blocks rather than entire pages, unlike many Selenium-based frameworks. 
+* All tests are written in JavaScript.
 
-```
-
-### POM, Locators
-Recently Nala framework is updated to **Page Object Model (POM)** and **Locators-based** framework.
-Locators are the central piece of the Playwright's auto-waiting and retry-ability. In a nutshell, locators represent a way to find element(s) on the page at any moment. 
-Playwright uses various [Locators](https://playwright.dev/docs/locators) to find elements on a page. 
-
-### Tests
-
-Now you are ready to create a test file. This is where all the testing logic for the given test case(s) is added. The test file is where you pull in the selector file(s), POM, and feature spec file. 
-From feature spec file, test details like name, id, tags, test page(s) path and test data are read
-
-A test file can have a grouping of test cases or be a single test. Locator methods are used to find elements on the page that are needed for the test case by using the selectors from the selector file(s), and assertions/expectations are then made for the different use cases by using the "expect" library.  
-
-You rarely test full pages with Nala like in many other test frameworks that are based on Selenium that require page class files. Instead, tests are made for Milo-based blocks that are used on multiple pages. 
-
-All tests are written in JavaScript, even though Playwright supports different languages for development.
-
-Here is an example Nala test file in Playwright:
+Here is an example Nala test file:
 
 ```
 // Marquee blocks tests
@@ -122,24 +126,5 @@ test.describe('Milo Marquee block test suite', () => {
   });
 ```
 
-* Tests
+![image](https://user-images.githubusercontent.com/22153717/234191162-713466c3-3f67-418f-9332-1c11d53511d0.png)
 
-  ![image](https://user-images.githubusercontent.com/22153717/234191162-713466c3-3f67-418f-9332-1c11d53511d0.png)
-
-* POM and Locators
-
-  ![image](https://user-images.githubusercontent.com/22153717/234192398-1b5b333f-54f8-4112-ad94-9d27201610b6.png)
-
-* Features/Specs
-
-  ![image](https://user-images.githubusercontent.com/22153717/234192805-156b5c17-091a-4153-9135-facf7c6853fc.png)
-
-
-
-### Utils and Parse.js
-
-The Utils directory houses special scripts and methods used for Nala's CI/CD infrastructure needs such as reporting.  The Parse.js script, found under the features directory, is a utility to break specs into different ways that can be run. All of the different ways can then be iterated within your test file.
-
-That's it for Nala automation infrastructure, just remember every block or feature that needs to be tested will always have three files a feature file spec, a selectors file, and a test file. In the next sections, we will help you set up your environment for development, and then run through the creation of a simple test.
-
-#### Continue to [Setting up your development environment](IDE-Setup)

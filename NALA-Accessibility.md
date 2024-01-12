@@ -1,0 +1,1 @@
+This is a placeholder for NALA A11y documentation.

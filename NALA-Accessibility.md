@@ -27,7 +27,7 @@ Enter **[Deque](https://www.deque.com/)**, a SaaS company, but most importantly,
 ## Developing your own A11y checks in NALA:
 
 1. Import the **axe-core** library: `const AxeBuilder = require('@axe-core/playwright').default;`
-2. Use **AxeBuilder** to analize your current page ():
+2. Use **AxeBuilder** to analize your current page, or target component:
 
 ```
   // Analyze page accessibility:

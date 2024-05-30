@@ -13,11 +13,11 @@ Options:\
 
 ### Examples:
 
-* run uar test on uar-live: node run.js -c uar -g "@uar-quiz-basic-milo" -p uar-live-chrome\
-* run uar test on milo-live: node run.js -c uar -g "@uar-quiz-basic-milo" -p milo-live-chrome\
-* run milo test on milo-live: node run.js -c milo -g "@milo" -p milo-live-chrome\
-* you can also use '=': node run.js -c=milo -g="@milo" -p=milo-live-chrome\
+* run uar test on uar-live: node run.js -c uar -g "@uar-quiz-basic-milo" -p uar-live-chrome
+* run uar test on milo-live: node run.js -c uar -g "@uar-quiz-basic-milo" -p milo-live-chrome
+* run milo test on milo-live: node run.js -c milo -g "@milo" -p milo-live-chrome
+* you can also use '=': node run.js -c=milo -g="@milo" -p=milo-live-chrome
 * or long options: node run.js --config=milo --grep="@milo" --project=milo-live-chrome
 
-* support run on all projects with -p 'all': node run.js -c milo -p all -g "@milo"\
+* support run on all projects with -p 'all': node run.js -c milo -p all -g "@milo"
 * support run some projects with comma-separated list of projects: node run.js -c milo -p milo-live-chrome,milo-live-firefox -g "@milo"

@@ -54,7 +54,7 @@ node run.js [options]
 ### Some rules:
 We set `testDir: '../tests/xxx'` in `xxx.config.js` to control test scopes. In other words, you can't run others' tests, but you can run your tests on different websites.
 
-For example, if you want to run milo tests on all bacom, you need to add this into `milo.config.js`:
+For example, if you want to run milo tests on bacom, you need to add this into `milo.config.js`:
 
 ```javascript
 {

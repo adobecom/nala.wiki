@@ -28,6 +28,7 @@ We set "testDir: '../tests/xxx'" in xxx.config.js to control test scopes, in ano
 
 For example: if you want to run milo tests all bacom, you need to add this into milo.config.js\
 {
+
    {
       name: 'bacom-live-chrome',
       use: {

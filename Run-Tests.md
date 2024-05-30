@@ -1,5 +1,3 @@
-Sure, here is the text formatted with Markdown tags:
-
 ## We introduce a new way to run nala tests
 
 ### Usage:

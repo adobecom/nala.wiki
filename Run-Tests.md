@@ -27,8 +27,8 @@ Options:\
 We set "testDir: '../tests/xxx'" in xxx.config.js to control test scopes, in another words, you can run others' tests, but you can run your tests in different websites.
 
 For example: if you want to run milo tests all bacom, you need to add this into milo.config.js\
+   
    {
-
       name: 'bacom-live-chrome',
       use: {
         ...devices['Desktop Chrome'],

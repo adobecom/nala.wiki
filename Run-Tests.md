@@ -8,6 +8,7 @@ Options:\
 &nbsp;&nbsp;-g, --grep Filter tests by grep pattern, e.g., '@milo'.\
 &nbsp;&nbsp;-r, --reporter Specify the reporter to use, e.g., 'html'.\
 &nbsp;&nbsp;-h, --help Display this help message and exit.\
+
 &nbsp;&nbsp;--headed Run tests in headed mode.\
 &nbsp;&nbsp;--headless Run tests in headless mode (default).
 

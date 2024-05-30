@@ -3,13 +3,13 @@
 ### Usage: node run.js [options]
 
 Options:\
--p, --project Specify the project to run tests on, e.g., milo-live-chrome. use 'all' for all projects or comma-separated list of projects\
--c, --config Specify name of configuration file, e.g., milo.\
--g, --grep Filter tests by grep pattern, e.g., '@milo'.\
--r, --reporter Specify the reporter to use, e.g., 'html'.\
--h, --help Display this help message and exit.\
---headed Run tests in headed mode.\
---headless Run tests in headless mode (default).
+  -p, --project Specify the project to run tests on, e.g., milo-live-chrome. use 'all' for all or comma-separated list of projects\
+  -c, --config Specify name of configuration file, e.g., milo.\
+  -g, --grep Filter tests by grep pattern, e.g., '@milo'.\
+  -r, --reporter Specify the reporter to use, e.g., 'html'.\
+  -h, --help Display this help message and exit.\
+  --headed Run tests in headed mode.\
+  --headless Run tests in headless mode (default).
 
 ### Examples:
 

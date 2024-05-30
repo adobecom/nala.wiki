@@ -79,3 +79,7 @@ For example, if you want to run milo tests on bacom, you need to add this into `
   },
 },
 ```
+Then you can run milo tests on bacom:
+```bash
+ node run.js -c milo -p bacom-live-chrome -g "@accordion"
+```

@@ -19,5 +19,5 @@ Options:\
 * you can also use '=': node run.js -c=milo -g="@milo" -p=milo-live-chrome\
 * or long options: node run.js --config=milo --grep="@milo" --project=milo-live-chrome
 
-### support run on all projects with -p 'all'
-### support run some projects with comma-separated list of projects, such as milo-live-chrome,milo-live-firefox
+* support run on all projects with -p 'all': node run.js -c milo -p all -g "@milo"\
+* support run some projects with comma-separated list of projects: node run.js -c milo -p milo-live-chrome,milo-live-firefox -g "@milo"

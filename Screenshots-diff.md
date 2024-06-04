@@ -4,7 +4,7 @@
 ```bash
 node run.js -c visual -p chrome,ipad,iphone -g uar-screenshots
 node libs/screenshot/merge.js screenshots/uar
-node libs/screenshot/compare.mjs screenshots/milo
+node libs/screenshot/compare.mjs screenshots/uar
 node libs/screenshot/uploads3.js screenshots/uar
 ```
 

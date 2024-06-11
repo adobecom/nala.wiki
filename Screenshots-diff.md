@@ -6,11 +6,11 @@ Page Object: https://github.com/adobecom/nala/tree/main/selectors
 Test File: https://github.com/adobecom/nala/tree/main/tests/visual
 
 ## Examples to write tests:
-1. Take screenshots for the same content with code form Milo Main and Milo Stage
+1. Take screenshots for the same content with code from Milo Main and Milo Stage
 
 https://github.com/adobecom/nala/blob/main/tests/visual/caas/cards.test.js
 
-2. Take screenshots for the same content with code form milo main and milo stage, but add actions before taking
+2. Take screenshots for the same content with code from Milo Main and Milo Stage, but add actions before taking
 
 https://github.com/adobecom/nala/blob/main/tests/visual/feds/feds.test.js
 

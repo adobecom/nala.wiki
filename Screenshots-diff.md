@@ -1,7 +1,9 @@
 ## How to write tests?
-Feature file: https://github.com/adobecom/nala/tree/main/features/visual
+Feature File: https://github.com/adobecom/nala/tree/main/features/visual
+
 Page Object: https://github.com/adobecom/nala/tree/main/selectors
-Tests: https://github.com/adobecom/nala/tree/main/tests/visual
+
+Test File: https://github.com/adobecom/nala/tree/main/tests/visual
 
 ## Examples to write tests:
 1. Take screenshots for the same content with code form milo main and milo stage

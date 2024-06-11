@@ -7,21 +7,27 @@ Test File: https://github.com/adobecom/nala/tree/main/tests/visual
 
 ## Examples to write tests:
 1. Take screenshots for the same content with code form Milo Main and Milo Stage
+
 https://github.com/adobecom/nala/blob/main/tests/visual/caas/cards.test.js
 
 2. Take screenshots for the same content with code form milo main and milo stage, but add actions before taking
+
 https://github.com/adobecom/nala/blob/main/tests/visual/feds/feds.test.js
 
 3. Take screenshots for selector, not full page
+
 https://github.com/adobecom/nala/blob/main/tests/visual/feds/feds.test.js
 
 4. Take screenshots for full page but hide header and footer
+
 https://github.com/adobecom/nala/blob/main/tests/visual/milo/milo.test.js
 
 5. Take screenshots for different websites base on data driven
+
 https://github.com/adobecom/nala/blob/main/tests/visual/sot/sot.test.js
 
 6. Take screenshots for multiple steps and actions
+
 https://github.com/adobecom/nala/blob/main/tests/visual/uar-ai/quiz.ai.test.js
 https://github.com/adobecom/nala/blob/main/tests/visual/uar/quiz.test.js
  

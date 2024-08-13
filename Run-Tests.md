@@ -54,32 +54,13 @@ node run.js [options]
 ### Some rules:
 We set `testDir: '../tests/xxx'` in `xxx.config.js` to control test scopes. In other words, you can't run others' tests, but you can run your tests on different websites.
 
-For example, if you want to run milo tests on bacom, you need to add this into `milo.config.js`:
+For example, if you want to run milo tests on bacom, you need to add this into `bacom.config.js`:
 
 ```javascript
-{
-  name: 'bacom-live-chrome',
-  use: {
-    ...devices['Desktop Chrome'],
-    baseURL: envs['@bacom_live'],
-  },
-},
-{
-  name: 'bacom-live-firefox',
-  use: {
-    ...devices['Desktop Firefox'],
-    baseURL: envs['@bacom_live'],
-  },
-},
-{
-  name: 'bacom-live-webkit',
-  use: {
-    ...devices['Desktop Safari'],
-    baseURL: envs['@bacom_live'],
-  },
-},
+testDir: '../tests',
+testMatch: ['bacom/**/*.test.js', 'milo/**/*.test.js'],
 ```
 Then you can run milo tests on bacom:
 ```bash
- node run.js -c milo -p bacom-live-chrome -g "@accordion"
+ node run.js -c bacom -p bacom-live-chrome -g "@accordion"
 ```

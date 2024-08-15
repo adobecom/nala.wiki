@@ -22,5 +22,6 @@ https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs
 
 ## Browser options
 https://www.browserstack.com/list-of-browsers-and-platforms/playwright 
-### Note:
+
+Note:
 iOS and iPad os isn't available.

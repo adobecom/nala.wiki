@@ -1,11 +1,11 @@
-# Prerequisites
+## Prerequisites
 * In order to run your tests on Browserstack automate, you'll need a Browserstack account with automate access.
 * Install the browserstack-node-sdk, which is included in the nala repository's dependencies. 
 
-# Browserstack config yml file
+## Browserstack config yml file
 https://github.com/adobecom/nala/blob/main/browserstack.yml 
 
-# How to execute tests
+## How to execute tests
 You just need to add 'browserstack-node-sdk' in your test run command.
 
 Regular run:
@@ -17,7 +17,10 @@ Running on Browserstack:
 npx browserstack-node-sdk playwright test -g @block
 ```
 
-# Documentation
+## Documentation
 https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs 
 
-# 
+## Browser options
+https://www.browserstack.com/list-of-browsers-and-platforms/playwright 
+### Note:
+iOS and iPad os isn't available.

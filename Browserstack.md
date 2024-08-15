@@ -21,7 +21,7 @@ https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs
 ## Browserstack config yml file
 https://github.com/adobecom/nala/blob/main/browserstack.yml
 
-## Browser options
+## Available browser options
 https://www.browserstack.com/list-of-browsers-and-platforms/playwright 
 
 Note:

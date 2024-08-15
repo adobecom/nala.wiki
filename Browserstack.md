@@ -16,3 +16,8 @@ Running on Browserstack:
 ```
 npx browserstack-node-sdk playwright test -g @block
 ```
+
+# Documentation
+https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs 
+
+# 

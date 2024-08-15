@@ -7,7 +7,12 @@ https://github.com/adobecom/nala/blob/main/browserstack.yml
 
 # How to execute tests
 You just need to add 'browserstack-node-sdk' in your test run command.
+
 Regular run:
-`npx playwright test -g @block`
+```
+npx playwright test -g @block
+```
 Running on Browserstack:
-`npx browserstack-node-sdk playwright test -g @block`
+```
+npx browserstack-node-sdk playwright test -g @block
+```

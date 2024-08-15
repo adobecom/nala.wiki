@@ -1,6 +1,7 @@
 ## Prerequisites
 * In order to run your tests on Browserstack automate, you'll need a Browserstack account with automate access.
 * Install the browserstack-node-sdk, which is included in the nala repository's dependencies. 
+* Add your Browserstack username and access key to your env variables. You can find them under https://www.browserstack.com/accounts/profile/details.
 
 ## Browserstack config yml file
 https://github.com/adobecom/nala/blob/main/browserstack.yml 

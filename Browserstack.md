@@ -3,9 +3,6 @@
 * Install the browserstack-node-sdk, which is included in the nala repository's dependencies. 
 * Add your Browserstack username and access key to your env variables. You can find them under https://www.browserstack.com/accounts/profile/details.
 
-## Browserstack config yml file
-https://github.com/adobecom/nala/blob/main/browserstack.yml 
-
 ## How to execute tests
 You just need to add 'browserstack-node-sdk' in your test run command.
 
@@ -20,6 +17,9 @@ npx browserstack-node-sdk playwright test -g @block
 
 ## Documentation
 https://www.browserstack.com/docs/automate/playwright/getting-started/nodejs 
+
+## Browserstack config yml file
+https://github.com/adobecom/nala/blob/main/browserstack.yml
 
 ## Browser options
 https://www.browserstack.com/list-of-browsers-and-platforms/playwright 
